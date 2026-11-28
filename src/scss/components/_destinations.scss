@@ -1,0 +1,140 @@
+@use "../abstracts" as *;
+
+// Shared section header: title on one side, intro text on the other
+.section-head {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    align-items: end;
+    gap: 2rem 6rem;
+    margin-bottom: clamp(3rem, 2rem + 3vw, 6rem);
+    @include responsive(medium) {
+        grid-template-columns: 1fr;
+    }
+    &__title {
+        margin-top: 1.2rem;
+        font-size: var(--fs-h2);
+        font-weight: 800;
+    }
+    &__text {
+        font-size: var(--fs-lead);
+        line-height: 1.7;
+        color: var(--text-muted);
+    }
+}
+
+// Bento grid — tiles of different sizes (8 destinations fill a 4×4 grid)
+.bento {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: clamp(18rem, 12rem + 8vw, 26rem);
+    grid-auto-flow: dense;
+    gap: var(--gap);
+    > :nth-child(1) { grid-column: span 2; grid-row: span 2; }
+    > :nth-child(3) { grid-row: span 2; }
+    > :nth-child(5) { grid-row: span 2; }
+    > :nth-child(6) { grid-column: span 2; }
+    > :nth-child(7) { grid-row: span 2; }
+    > :nth-child(8) { grid-column: span 2; }
+    @include responsive(medium) {
+        grid-template-columns: repeat(2, 1fr);
+        > * { grid-column: auto !important; grid-row: auto !important; }
+        > :nth-child(1),
+        > :nth-child(8) { grid-column: span 2 !important; }
+    }
+    @include responsive(xsmall) {
+        grid-template-columns: 1fr;
+        grid-auto-rows: 24rem;
+        > * { grid-column: auto !important; }
+    }
+    &__card {
+        position: relative;
+        display: block;
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        color: #fff;
+        text-decoration: none;
+        background: var(--surface-2);
+        isolation: isolate;
+    }
+    &__img {
+        position: absolute;
+        inset: 0;
+        z-index: -2;
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 1s var(--ease);
+        }
+    }
+    &__card:hover &__img img {
+        transform: scale(1.08);
+    }
+    &__layer {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: linear-gradient(to top, rgba(0, 0, 0, .75), rgba(0, 0, 0, 0) 55%);
+        transition: background-color .4s ease;
+    }
+    &__card:hover &__layer {
+        background-color: rgba(223, 33, 137, .18);
+    }
+    &__content {
+        position: absolute;
+        inset: auto 0 0 0;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: .8rem;
+        padding: clamp(1.6rem, 1.2rem + 1vw, 2.6rem);
+    }
+    &__chip {
+        display: inline-flex;
+        align-items: center;
+        gap: .5rem;
+        padding: .5rem 1.2rem;
+        border-radius: var(--radius-pill);
+        background: rgba(255, 255, 255, .16);
+        backdrop-filter: blur(8px);
+        font-size: 1.25rem;
+        font-weight: 600;
+    }
+    &__name {
+        font-size: clamp(2.2rem, 1.6rem + 1.4vw, 3.2rem);
+        font-weight: 800;
+    }
+    &__card:nth-child(1) &__name {
+        font-size: clamp(3rem, 2rem + 2.4vw, 5rem);
+    }
+    &__go {
+        position: absolute;
+        top: clamp(1.6rem, 1.2rem + 1vw, 2.6rem);
+        inset-inline-end: clamp(1.6rem, 1.2rem + 1vw, 2.6rem);
+        top: auto;
+        bottom: clamp(1.6rem, 1.2rem + 1vw, 2.6rem);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 4.6rem;
+        height: 4.6rem;
+        border-radius: 50%;
+        background: #fff;
+        color: #111;
+        font-size: 1.8rem;
+        transform: scale(.6) rotate(-45deg);
+        opacity: 0;
+        transition: transform .45s var(--ease), opacity .3s ease;
+    }
+    &__card:hover &__go,
+    &__card:focus-visible &__go {
+        transform: none;
+        opacity: 1;
+    }
+    @media (hover: none) {
+        &__go {
+            transform: none;
+            opacity: 1;
+        }
+    }
+}

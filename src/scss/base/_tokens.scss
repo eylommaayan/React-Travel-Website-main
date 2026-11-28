@@ -1,0 +1,74 @@
+// =====================================================================
+//  Design tokens — CSS custom properties, so the whole site can switch
+//  between light and dark mode at runtime (data-theme on <html>).
+// =====================================================================
+
+:root {
+    color-scheme: light;
+
+    // Brand
+    --brand-1: #ff4d58;
+    --brand-2: #df2189;
+    --accent: #fbbf24;
+    --success: #34d399;
+    --gradient: linear-gradient(135deg, var(--brand-1), var(--brand-2));
+
+    // Surfaces & text
+    --bg: #fbfaf8;
+    --surface: #ffffff;
+    --surface-2: #f3f1ee;
+    --text: #17171a;
+    --text-muted: #6b6b73;
+    --border: rgba(23, 23, 26, .08);
+    --overlay: linear-gradient(to top, rgba(10, 10, 14, .85) 0%, rgba(10, 10, 14, .35) 45%, rgba(10, 10, 14, .15) 100%);
+    --glass: rgba(255, 255, 255, .72);
+    --glass-border: rgba(255, 255, 255, .5);
+
+    // Shape & depth
+    --radius-sm: .8rem;
+    --radius-md: 1.4rem;
+    --radius-lg: 2.2rem;
+    --radius-xl: 3.2rem;
+    --radius-pill: 999px;
+    --shadow-sm: 0 .2rem .8rem rgba(20, 20, 30, .06);
+    --shadow-md: 0 1rem 3rem rgba(20, 20, 30, .08);
+    --shadow-lg: 0 2.4rem 6rem rgba(20, 20, 30, .14);
+    --shadow-brand: 0 1rem 3rem rgba(223, 33, 137, .3);
+
+    // Fluid type — scales smoothly between phone and desktop
+    --fs-hero: clamp(3.6rem, 2.2rem + 5vw, 8rem);
+    --fs-h2: clamp(2.6rem, 1.9rem + 2.2vw, 4.4rem);
+    --fs-h3: clamp(1.9rem, 1.6rem + .8vw, 2.4rem);
+    --fs-lead: clamp(1.6rem, 1.45rem + .5vw, 2rem);
+    --fs-body: 1.6rem;
+    --fs-small: 1.35rem;
+
+    // Spacing
+    --section: clamp(6rem, 4rem + 6vw, 12rem);
+    --gap: clamp(1.4rem, 1rem + 1vw, 2.4rem);
+    --container: 124rem;
+    --nav-h: 7.2rem;
+
+    --ease: cubic-bezier(.22, 1, .36, 1);
+}
+
+[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0e0e12;
+    --surface: #17171d;
+    --surface-2: #202028;
+    --text: #f2f2f5;
+    --text-muted: #a1a1ad;
+    --border: rgba(255, 255, 255, .09);
+    --glass: rgba(18, 18, 24, .7);
+    --glass-border: rgba(255, 255, 255, .08);
+    --shadow-sm: 0 .2rem .8rem rgba(0, 0, 0, .4);
+    --shadow-md: 0 1rem 3rem rgba(0, 0, 0, .45);
+    --shadow-lg: 0 2.4rem 6rem rgba(0, 0, 0, .55);
+}
+
+// Smooth colour change when switching theme
+body,
+.card-surface {
+    transition: background-color .4s var(--ease), color .4s var(--ease);
+}

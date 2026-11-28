@@ -1,0 +1,84 @@
+@use "../abstracts" as *;
+
+.reviews {
+    overflow: hidden;
+    &__head {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 2rem;
+        .heading {
+            margin-bottom: 0;
+            margin-top: 1rem;
+        }
+    }
+    &__nav {
+        display: flex;
+        gap: 1rem;
+        color: var(--text);
+        @include responsive(xsmall) {
+            display: none;
+        }
+    }
+    // Full-bleed track that starts aligned with the container
+    &__track {
+        --edge: max(clamp(1.6rem, 1rem + 2.5vw, 4rem), calc((100vw - var(--container)) / 2 + clamp(1.6rem, 1rem + 2.5vw, 4rem)));
+        display: flex;
+        gap: 2.4rem;
+        margin-top: 4rem;
+        padding-inline: var(--edge);
+        padding-block: 1rem 3rem;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-padding-inline: var(--edge);
+        overscroll-behavior-x: contain;
+        scrollbar-width: none;
+        &::-webkit-scrollbar { display: none; }
+    }
+}
+.review {
+    position: relative;
+    flex: 0 0 clamp(28rem, 22rem + 14vw, 40rem);
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+    padding: 3rem;
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    scroll-snap-align: start;
+    &__quote {
+        position: absolute;
+        top: 2.2rem;
+        inset-inline-end: 2.4rem;
+        font-size: 4.4rem;
+        color: var(--brand-1);
+        opacity: .18;
+    }
+    &__stars {
+        display: flex;
+        gap: .3rem;
+        color: var(--accent);
+        font-size: 1.5rem;
+    }
+    &__text {
+        flex: 1;
+        font-size: 1.65rem;
+        line-height: 1.75;
+    }
+    &__author {
+        display: flex;
+        align-items: center;
+        gap: 1.2rem;
+        padding-top: 1.6rem;
+        border-top: 1px solid var(--border);
+        font-weight: 700;
+        img {
+            width: 4.6rem;
+            height: 4.6rem;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+    }
+}

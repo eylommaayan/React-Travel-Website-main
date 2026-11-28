@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)" />
+		<meta name="theme-color" content="#0e0e12" media="(prefers-color-scheme: dark)" />
+		<meta name="description" content="יומן מסע — בלוג טיולים אישי: סיפורים מהדרך, יומני תמונות וטיפים כנים מכל העולם" />
+		<link rel="apple-touch-icon" sizes="180x180" href="/assets/favicons/apple-touch-icon.png" />
+		<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicons/favicon-32x32.png" />
+		<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicons/favicon-16x16.png" />
+		<link rel="manifest" href="/assets/favicons/site.webmanifest" />
+		<!-- Apply the saved (or system) colour theme before first paint -->
+		<script>
+			(function () {
+				try {
+					var saved = localStorage.getItem('theme');
+					var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+					document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+				} catch (e) {}
+			})();
+		</script>
+		<title>יומן מסע</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet" />
+	</head>
+	<body>
+		<noscript>You need to enable JavaScript to run this app.</noscript>
+		<div id="root"></div>
+		<script type="module" src="/src/index.jsx"></script>
+	</body>
+</html>

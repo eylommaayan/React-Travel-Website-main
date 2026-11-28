@@ -1,0 +1,66 @@
+const reviews = [
+	{
+		id: 1,
+		name: 'נועה',
+		comment: 'המדריך לתאילנד פשוט הציל לי את הטיול. כל טיפ היה מדויק!',
+		stars: 5,
+		image: '/assets/reviewUsers/user1.jpg',
+	},
+	{
+		id: 2,
+		name: 'דניאל',
+		comment: 'סוף סוף בלוג טיולים כנה, בלי פרסומות מוסוות. ממליץ לכולם.',
+		stars: 5,
+		image: '/assets/reviewUsers/user2.jpg',
+	},
+	{
+		id: 3,
+		name: 'מאיה',
+		comment: 'התמונות מהמם, יצאתי לתכנן טיול לשווייץ אחרי שקראתי.',
+		stars: 4,
+		image: '/assets/reviewUsers/user3.jpg',
+	},
+	{
+		id: 4,
+		name: 'יונתן',
+		comment: 'פירוט התקציב לספרד היה בדיוק מה שחיפשתי.',
+		stars: 5,
+		image: '/assets/reviewUsers/user4.jpg',
+	},
+	{
+		id: 5,
+		name: 'שירה',
+		comment: 'נסענו בעקבות המסלול בפקיסטן — חוויה של פעם בחיים. תודה על ההשראה והטיפים המעשיים, במיוחד על הנהג המקומי לדרכי ההרים.',
+		stars: 5,
+		image: '/assets/reviewUsers/user6.jpg',
+	},
+	{
+		id: 6,
+		name: 'אורי',
+		comment: 'הייתי שמח לעוד פרטים על תחבורה ציבורית, אבל הכתיבה נהדרת.',
+		stars: 3,
+		image: '/assets/reviewUsers/user5.jpg',
+	},
+	{
+		id: 7,
+		name: 'תמר',
+		comment: 'קוראת כל פוסט חדש. הכתיבה מרגישה כמו לטייל ביחד.',
+		stars: 5,
+		image: '/assets/reviewUsers/user7.jpg',
+	},
+	{
+		id: 8,
+		name: 'איתי',
+		comment: 'הפינות הנסתרות בפריז היו הדבר הכי טוב בטיול שלנו.',
+		stars: 5,
+		image: '/assets/reviewUsers/user8.jpg',
+	},
+	{
+		id: 9,
+		name: 'ליה',
+		comment: 'הבלוג האהוב עליי על טיולים. 100% ממליצה!',
+		stars: 5,
+		image: '/assets/reviewUsers/user9.jpg',
+	},
+];
+export default reviews;

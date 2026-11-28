@@ -1,0 +1,304 @@
+@use "../abstracts" as *;
+
+// ---------------------------------------------------------------------
+// Latest stories (home)
+// ---------------------------------------------------------------------
+.latest {
+    padding: 8rem 0;
+    background: var(--bg);
+    @include responsive(xsmall) {
+        padding: 4rem 0;
+    }
+    &__intro {
+        max-width: 60rem;
+        margin: -2rem 0 4rem;
+        font-size: 1.6rem;
+        line-height: 2.7rem;
+        color: var(--text-muted);
+    }
+    .col-4 {
+        @include responsive(medium) { width: 50%; }
+        @include responsive(small)  { width: 100%; }
+    }
+    &__card {
+        height: 100%;
+        background: var(--surface);
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        box-shadow: var(--shadow-sm);
+        border: 1px solid var(--border);
+    }
+    &__image {
+        position: relative;
+        display: block;
+        height: 22rem;
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+    }
+    &__badge {
+        position: absolute;
+        top: 1.5rem;
+        inset-inline-start: 1.5rem;
+        @include status(linear-gradient(to right, $main1, $main2), $white);
+        font-weight: 700;
+    }
+    &__content {
+        padding: 2.2rem;
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+    }
+    &__meta {
+        display: flex;
+        justify-content: space-between;
+        font-size: 1.3rem;
+        color: var(--text-muted);
+        margin-bottom: 1rem;
+        span {
+            display: inline-flex;
+            align-items: center;
+            gap: .5rem;
+        }
+    }
+    &__title-link {
+        color: var(--text);
+        text-decoration: none;
+        transition: color .25s ease;
+        &:hover { color: var(--brand-1); }
+    }
+    &__title {
+        font-size: 1.9rem;
+        line-height: 2.7rem;
+        margin-bottom: 1rem;
+        a {
+            color: var(--text);
+        }
+    }
+    &__excerpt {
+        font-size: 1.5rem;
+        line-height: 2.5rem;
+        color: var(--text-muted);
+        flex: 1;
+    }
+    &__more {
+        margin-top: 1.8rem;
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: var(--brand-1);
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: .6rem;
+    }
+    &__arrow {
+        transition: transform .3s ease;
+    }
+    &__more:hover &__arrow {
+        transform: translateX(-.6rem);
+    }
+}
+
+// ---------------------------------------------------------------------
+// Marquee + stats strip (home)
+// ---------------------------------------------------------------------
+.strip {
+    padding: 0 0 7rem;
+    background: #0d0d12;
+    color: $white;
+    &__marquee {
+        padding: 2.5rem 0;
+        margin-bottom: 5rem;
+        border-bottom: 1px solid rgba(255, 255, 255, .1);
+    }
+    &__country {
+        font-size: 3.2rem;
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: .2rem;
+        color: transparent;
+        -webkit-text-stroke: 1px rgba(255, 255, 255, .6);
+        em {
+            font-style: normal;
+            color: var(--brand-1);
+            -webkit-text-stroke: 0;
+            margin-inline-start: 4rem;
+        }
+    }
+    &__stat {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: .8rem;
+        padding: 2rem 1rem;
+        @include responsive(medium) { width: 50%; }
+        strong {
+            font-size: 4.2rem;
+            font-weight: 900;
+        }
+        > span:last-child {
+            font-size: 1.4rem;
+            color: $silverlight;
+            text-transform: uppercase;
+            letter-spacing: .1rem;
+        }
+    }
+    &__icon {
+        display: inline-block;
+        font-size: 4.4rem;
+        color: var(--brand-1);
+    }
+}
+
+// ---------------------------------------------------------------------
+// Destination story (details page)
+// ---------------------------------------------------------------------
+.story {
+    padding: 2rem 0 8rem;
+    &__tag {
+        display: inline-block;
+        @include status(linear-gradient(to right, $main1, $main2), $white);
+        text-transform: uppercase;
+        letter-spacing: .15rem;
+        margin-bottom: 1.5rem;
+    }
+    &__title {
+        font-size: 3.4rem;
+        line-height: 4.4rem;
+        color: var(--text);
+        max-width: 80rem;
+        @include responsive(xsmall) {
+            font-size: 2.4rem;
+            line-height: 3.4rem;
+        }
+    }
+    &__meta {
+        list-style: none;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem 2.5rem;
+        margin: 2rem 0 4rem;
+        li {
+            display: inline-flex;
+            align-items: center;
+            gap: .7rem;
+            font-size: 1.4rem;
+            color: var(--text-muted);
+            svg {
+                color: var(--brand-1);
+            }
+        }
+    }
+    &__body {
+        max-width: 80rem;
+        margin-bottom: 6rem;
+        p {
+            font-size: 1.7rem;
+            line-height: 3rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+    }
+    &__lead::first-letter {
+        float: inline-start;
+        font-size: 6.4rem;
+        line-height: 1;
+        font-weight: 900;
+        margin: .4rem 0 0;
+        margin-inline-end: 1rem;
+        background: linear-gradient(to bottom, $main1, $main2);
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+    }
+    &__mosaic {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        grid-auto-rows: 22rem;
+        gap: 1.5rem;
+        margin-bottom: 5rem;
+        @include responsive(small) {
+            grid-template-columns: repeat(2, 1fr);
+            grid-auto-rows: 18rem;
+        }
+    }
+    &__photo {
+        position: relative;
+        border-radius: 1rem;
+        cursor: zoom-in;
+        &--wide {
+            grid-column: span 2;
+            grid-row: span 2;
+        }
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        figcaption {
+            position: absolute;
+            inset-inline-start: 0;
+            inset-inline-end: 0;
+            bottom: 0;
+            padding: 3rem 1.5rem 1.2rem;
+            font-size: 1.4rem;
+            color: $white;
+            background: linear-gradient(to top, rgba(0, 0, 0, .7), transparent);
+            transform: translateY(100%);
+            transition: transform .4s ease;
+        }
+        &:hover figcaption {
+            transform: translateY(0);
+        }
+    }
+    &__card {
+        height: 100%;
+        padding: 3rem;
+        border-radius: var(--radius-lg);
+        background: var(--surface);
+        border-top: .4rem solid $main1;
+        &--tips {
+            border-top-color: $orange;
+            h4 svg { color: $orange; }
+        }
+        h4 {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 2rem;
+            margin-bottom: 1.8rem;
+            svg {
+                color: var(--brand-1);
+                display: inline-block;
+            }
+        }
+        ul {
+            list-style: none;
+        }
+        li {
+            position: relative;
+            padding: .9rem 0;
+            padding-inline-start: 2.4rem;
+            font-size: 1.5rem;
+            color: var(--text-muted);
+            border-bottom: 1px solid var(--border);
+            &::before {
+                content: "";
+                position: absolute;
+                inset-inline-start: 0;
+                top: 1.6rem;
+                width: .8rem;
+                height: .8rem;
+                border-radius: 50%;
+                background: linear-gradient(to right, $main1, $main2);
+            }
+        }
+    }
+}

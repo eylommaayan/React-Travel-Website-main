@@ -1,0 +1,110 @@
+@use "../abstracts" as *;
+
+.services {
+    background: var(--surface-2);
+    &__grid {
+        display: grid;
+        grid-template-columns: 1fr 1.1fr;
+        align-items: center;
+        gap: 5rem 8rem;
+        @include responsive(medium) {
+            grid-template-columns: 1fr;
+        }
+    }
+    &__left {
+        &__heading {
+            margin-top: 1.2rem;
+            font-size: var(--fs-h2);
+            font-weight: 800;
+        }
+        &__paragraph {
+            margin-top: 2.4rem;
+            font-size: var(--fs-lead);
+            line-height: 1.75;
+            color: var(--text-muted);
+        }
+    }
+    &__list-wrap {
+        display: flex;
+        flex-direction: column;
+        gap: 1.2rem;
+    }
+}
+
+.accordion {
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    transition: box-shadow .35s ease, border-color .35s ease,
+        opacity .9s var(--ease) var(--delay, 0s), transform .9s var(--ease) var(--delay, 0s);
+    &--open {
+        box-shadow: var(--shadow-md);
+        border-color: rgba(255, 77, 88, .35);
+    }
+    &__head {
+        display: flex;
+        align-items: center;
+        gap: 1.6rem;
+        width: 100%;
+        padding: 1.8rem 2rem;
+        border: none;
+        background: none;
+        color: var(--text);
+        font: inherit;
+        text-align: start;
+        cursor: pointer;
+    }
+    &__icon {
+        flex: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 4.6rem;
+        height: 4.6rem;
+        border-radius: 1.2rem;
+        font-size: 2rem;
+        background: var(--surface-2);
+        color: var(--brand-2);
+        transition: background .35s ease, color .35s ease;
+    }
+    &--open &__icon {
+        background: var(--gradient);
+        color: #fff;
+    }
+    &__title {
+        flex: 1;
+        font-size: 1.8rem;
+        font-weight: 700;
+    }
+    &__toggle {
+        flex: none;
+        font-size: 1.6rem;
+        color: var(--text-muted);
+        transition: transform .4s var(--ease);
+    }
+    &--open &__toggle {
+        transform: rotate(45deg);
+        color: var(--brand-1);
+    }
+    &__body {
+        display: grid;
+        grid-template-rows: 0fr;
+        transition: grid-template-rows .45s var(--ease);
+        > p {
+            overflow: hidden;
+            padding-inline: 8.2rem 2rem;
+            font-size: 1.55rem;
+            line-height: 1.75;
+            color: var(--text-muted);
+            @include responsive(xsmall) {
+                padding-inline: 2rem;
+            }
+        }
+    }
+    &--open &__body {
+        grid-template-rows: 1fr;
+        > p {
+            padding-bottom: 2rem;
+        }
+    }
+}

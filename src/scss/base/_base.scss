@@ -1,0 +1,74 @@
+@use "tokens";
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html {
+    // 10 / 16 * 100 = 62.5% → 1rem = 10px
+    font-size: 62.5%;
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--nav-h) + 2rem);
+}
+// Off-screen start positions of reveal animations must never create a
+// sideways scroll (in RTL, overflow to the left is scrollable).
+html,
+body {
+    overflow-x: clip;
+    max-width: 100%;
+}
+body {
+    font-family: 'Heebo', 'Lato', system-ui, sans-serif;
+    font-size: var(--fs-body);
+    line-height: 1.7;
+    background: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+img,
+video {
+    max-width: 100%;
+    display: block;
+}
+h1, h2, h3, h4 {
+    line-height: 1.2;
+    letter-spacing: -.01em;
+    text-wrap: balance;
+}
+p {
+    text-wrap: pretty;
+}
+a {
+    color: inherit;
+}
+::selection {
+    background: var(--brand-2);
+    color: #fff;
+}
+:focus-visible {
+    outline: .3rem solid var(--brand-1);
+    outline-offset: .3rem;
+    border-radius: .4rem;
+}
+
+// Page transitions (View Transitions API) — cross-fade + slide
+::view-transition-old(root) {
+    animation: vtOut .35s var(--ease) both;
+}
+::view-transition-new(root) {
+    animation: vtIn .45s var(--ease) both;
+}
+::view-transition-group(*) {
+    animation-duration: .55s;
+    animation-timing-function: var(--ease);
+}
+@keyframes vtOut {
+    to { opacity: 0; transform: translateY(-1.5rem); }
+}
+@keyframes vtIn {
+    from { opacity: 0; transform: translateY(1.5rem); }
+}
