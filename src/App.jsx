@@ -5,6 +5,11 @@ import About from './pages/About';
 import NotFound from './pages/NotFound';
 import Details from './pages/Details';
 import Contact from './pages/Contact';
+import BlogLayout from './components/blog/BlogLayout';
+import Blog from './pages/blog/Blog';
+import BlogPost from './pages/blog/BlogPost';
+import BlogEditor from './pages/blog/BlogEditor';
+import BlogLogin from './pages/blog/BlogLogin';
 import NavProvider from './context/providers/NavProvider';
 import DestinationsProvider from './context/providers/DestinationsProvider';
 import SharedProvider from './context/providers/SharedProvider';
@@ -29,6 +34,13 @@ function App() {
 											<Route path='/about' element={<About />} />
 											<Route path='/details/:id' element={<Details />} />
 											<Route path='/contact/*' element={<Contact />} />
+											<Route path='/blog' element={<BlogLayout />}>
+												<Route index element={<Blog />} />
+												<Route path='login' element={<BlogLogin />} />
+												<Route path='new' element={<BlogEditor />} />
+												<Route path='edit/:id' element={<BlogEditor />} />
+												<Route path=':id' element={<BlogPost />} />
+											</Route>
 											<Route path='*' element={<NotFound />} />
 										</Routes>
 									</main>

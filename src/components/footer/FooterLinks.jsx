@@ -4,6 +4,7 @@ import ShowFooterLinks from './ShowFooterLinks';
 
 const PAGES = [
 	{ id: 1, name: 'דף הבית', route: '/' },
+	{ id: 4, name: 'בלוג', route: '/blog' },
 	{ id: 2, name: 'אודות', route: '/about' },
 	{ id: 3, name: 'צור קשר', route: '/contact' },
 ];

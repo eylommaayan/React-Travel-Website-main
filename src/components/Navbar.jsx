@@ -22,7 +22,11 @@ const Navbar = () => {
 		return () => window.removeEventListener('scroll', onScroll);
 	}, []);
 
-	const isActive = (link) => !link.hash && link.to === pathname;
+	// Single post / editor / login pages have no dark hero behind the navbar
+	const solid = scrolled || pathname.startsWith('/blog/');
+
+	const isActive = (link) =>
+		!link.hash && (link.to === pathname || (link.to !== '/' && pathname.startsWith(`${link.to}/`)));
 
 	const handle = (link) => (e) => {
 		e.preventDefault();
@@ -31,7 +35,7 @@ const Navbar = () => {
 	};
 
 	return (
-		<header className={`navbar ${scrolled ? 'navbar--scrolled' : ''}`}>
+		<header className={`navbar ${solid ? 'navbar--scrolled' : ''}`}>
 			<div className='container navbar__inner'>
 				<a href='/' onClick={handle({ to: '/' })} className='navbar__brand' aria-label='יומן מסע — דף הבית'>
 					<Logo />
